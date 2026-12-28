@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>form</title>
+<form onsubmit="event.preventDefault(); err.focus()">
+  <p><label for="n">Nome</label> <input id="n"></p>
+  <p><label>Email <input type="email"></label></p>
+  <p><input placeholder="Città"></p>
+  <p><select aria-label="Piano"><option>Gratis</option><option>Pro</option></select></p>
+  <p><label><input type="radio" name="r" checked> Mensile</label> <label><input type="radio" name="r"> Annuale</label></p>
+  <p><textarea></textarea></p>
+  <p><button>Invia l'iscrizione</button></p>
+  <p id="err" tabindex="-1">Controlla i campi</p>
+</form>
+<script>if (location.search === '?broken') document.querySelector('select').tabIndex = -1;</script>

@@ -1,0 +1,14 @@
+{
+  "name": "tabpath",
+  "version": "0.0.1",
+  "description": "Record a keyboard path, export a Playwright test.",
+  "scripts": {
+    "check": "node check.mjs"
+  },
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  },
+  "private": true
+}

@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>modale</title>
+<button id="open">Apri impostazioni</button> <a href="#x">Aiuto</a>
+<div id="d" role="dialog" aria-label="Impostazioni" hidden>
+  <label><input type="checkbox" id="c"> Notifiche</label>
+  <button id="save">Salva</button> <button id="close">Chiudi</button>
+</div>
+<script>
+const broken = location.search === '?broken';
+const shut = () => { d.hidden = true; if (!broken) document.getElementById('open').focus(); };
+document.getElementById('open').onclick = () => { d.hidden = false; setTimeout(() => c.focus(), 150); };
+document.getElementById('close').onclick = shut;
+d.onkeydown = (e) => {
+  if (e.key === 'Escape') shut();
+  if (e.key !== 'Tab') return;
+  const f = [c, save, document.getElementById('close')], i = f.indexOf(document.activeElement);
+  e.preventDefault();
+  f[(i + (e.shiftKey ? 2 : 1)) % 3].focus();
+};
+</script>
